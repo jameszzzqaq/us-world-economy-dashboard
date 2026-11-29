@@ -1,11 +1,11 @@
 name: 每日自动更新看板
 
 on:
-  # 美股 16:00 ET 收盘 ≈ 北京 04:00–05:00（夏令/冬令）。
-  # 22:30 UTC = 北京次日 06:30，此时美股收盘数据已定稿，抓取最准。
-  schedule:
-    - cron: '30 22 * * *'
-  workflow_dispatch:   # 支持手动触发
+  # 定时触发已迁移至 invest-hub Cloudflare Worker Cron（UTC 22:30 / 北京 06:30 每日准点调用 workflow_dispatch），
+  # 避免 GitHub Actions schedule 队列延迟或漏跑。
+  # schedule:
+  #   - cron: '30 22 * * *'
+  workflow_dispatch:   # 支持手动触发与 invest-hub Worker Cron 准点调度
 
 permissions:
   contents: write
